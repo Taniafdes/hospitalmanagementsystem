@@ -1,0 +1,51 @@
+﻿@using hospitals.Utilities
+@model PagedResult<Hospital.ViewModels.RoomViewModel>
+
+<h1>Rooms</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Room Number</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Hospital</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Data)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.RoomNumber</td>
+                <td>@item.Type</td> 
+                <td>@item.Status</td>
+                <td>@item.HospitalId</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Paging Component -->
+<cs-pager cs-pager-pagesize=(int)Model.PageSize
+          cs-paging-pagenumber=(int)Model.PageNumber
+          cs-paging-totalitems=(int)Model.TotalItems
+          cs-paging-param="pageNumber"
+          asp-controller="Rooms"
+          asp-index="Index"
+          cs-pager-li-current-class="page-item active"
+          cs-pager-li-other-class="page-item "
+          cs-pager-li-non-active-class="page-item disabled"
+          cs-pager-li-current-class="page-link"
+          cs-pager-li-other-class="page-link">
+</cs-pager>
